@@ -1,0 +1,110 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #f8faf5;
+    color: #18352a;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  /* Unified Premium Card & Paragraph Box Hover Behavior */
+  .rb-card {
+    @apply rounded-2xl border border-brand-border bg-white transition-all duration-300 ease-out;
+    box-shadow: 0 10px 25px rgba(24, 53, 42, 0.14), 0 4px 10px rgba(24, 53, 42, 0.08);
+  }
+
+  .rb-card:hover {
+    @apply -translate-y-1.5 border-brand-secondary/70;
+    box-shadow: 0 24px 48px rgba(23, 107, 69, 0.30), 0 10px 22px rgba(24, 53, 42, 0.16);
+  }
+
+  /* Unified Sleek Button System */
+  .rb-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-primary to-brand-secondary px-5 py-2.5 text-sm font-bold text-white transition-all duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60;
+    box-shadow: 0 8px 18px rgba(23, 107, 69, 0.38);
+  }
+
+  .rb-btn-primary:hover {
+    box-shadow: 0 14px 28px rgba(23, 107, 69, 0.56);
+  }
+
+  .rb-btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-accent px-5 py-2.5 text-sm font-extrabold text-brand-dark transition-all duration-200 ease-out hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60;
+    box-shadow: 0 8px 18px rgba(255, 181, 71, 0.48);
+  }
+
+  .rb-btn-accent:hover {
+    box-shadow: 0 14px 28px rgba(255, 181, 71, 0.68);
+  }
+
+  .rb-btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-brand-border bg-white px-5 py-2.5 text-sm font-bold text-brand-dark transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-brand-primary/70 hover:bg-brand-light/50 hover:text-brand-primary active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60;
+    box-shadow: 0 6px 16px rgba(24, 53, 42, 0.14);
+  }
+
+  .rb-btn-outline:hover {
+    box-shadow: 0 14px 26px rgba(23, 107, 69, 0.28);
+  }
+
+  .rb-btn-soft {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-light px-4 py-2 text-xs font-bold text-brand-primary transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-primary hover:text-white active:scale-[0.97];
+    box-shadow: 0 6px 14px rgba(23, 107, 69, 0.18);
+  }
+
+  .rb-btn-soft:hover {
+    box-shadow: 0 12px 24px rgba(23, 107, 69, 0.42);
+  }
+}
+
+.leaflet-container {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  z-index: 1;
+}
+
+@keyframes rbFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.rb-float {
+  animation: rbFloat 3.2s ease-in-out infinite;
+}
+
+.rb-float-delayed {
+  animation: rbFloat 3.8s ease-in-out 0.8s infinite;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8faf5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7d6cb;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #35a86b;
+}
